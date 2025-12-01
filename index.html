@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michael Angelo Migoc | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* === GLOBAL STYLE === */
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top left, #050505, #000);
+      color: #eaeaea;
+      overflow-x: hidden;
+    }
+
+    /* === LOGIN SCREEN === */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999999;
+    }
+
+    .login-box {
+      background: #111;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 25px #00ccff55;
+    }
+
+    .login-box input {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      background: #00ccff;
+      color: #000;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00ccff;
+    }
+
+    #error {
+      color: #ff5555;
+      font-size: 0.9em;
+      margin-top: 8px;
+      height: 18px;
+    }
+
+    /* === HEADER === */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 136, 255, 0.4);
+      transition: 0.3s;
+      z-index: 1000;
+    }
+
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+      padding: 12px 50px;
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      color: #00ccff;
+      letter-spacing: 2px;
+      font-size: 1.4em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e0e0e0;
+      margin-left: 35px;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+      padding: 6px 0;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00ccff;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* LOGOUT BUTTON INLINE WITH NAV */
+    #logout-btn {
+      margin-left: 35px;
+      padding: 6px 12px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+      font-family: 'Montserrat', sans-serif;
+      display: none;
+      /* hidden until login */
+    }
+
+    #logout-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #ff4444;
+    }
+
+    /* === HERO === */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border: 1px solid rgba(0, 204, 255, 0.2);
+      border-radius: 15px;
+      opacity: 0.4;
+      animation: float-shape 20s infinite ease-in-out alternate, pulse 6s infinite;
+    }
+
+    .floating-shape:nth-child(1) {
+      width: 200px;
+      height: 200px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-shape:nth-child(2) {
+      width: 150px;
+      height: 150px;
+      bottom: 15%;
+      right: 10%;
+      animation-delay: 4s;
+    }
+
+    .floating-shape:nth-child(3) {
+      width: 300px;
+      height: 300px;
+      top: 40%;
+      left: 60%;
+      animation-delay: 8s;
+    }
+
+    @keyframes float-shape {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(-30px) rotate(45deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+      }
+    }
+
+    #hero img {
+      width: 200px;
+      height: auto;
+      border-radius: 20px;
+      border: 2px solid #00ccff;
+      box-shadow: 0 0 30px #00ccff80;
+      margin-bottom: 25px;
+      animation: fadeIn 1.5s ease;
+      transition: transform 0.2s;
+    }
+
+    #hero h2 {
+      font-size: 2.4em;
+      color: #00ccff;
+      margin: 10px 0;
+      animation: fadeInUp 1.2s forwards;
+    }
+
+    #hero h3 {
+      color: #aaa;
+      font-weight: 300;
+      font-size: 1.2em;
+      min-height: 30px;
+    }
+
+    #hero button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(270deg, #00ccff, #ff00ff, #00ffcc);
+      background-size: 600% 600%;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 15px #00ccff55;
+      animation: gradientMove 8s ease infinite;
+    }
+
+    #hero button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #00ccffaa;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* === PROJECTS === */
+    #projects {
+      padding: 100px 20px;
+      background: #0b0b0b;
+      text-align: center;
+    }
+
+    #projects h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #00ccff;
+      margin-bottom: 40px;
+      font-size: 2em;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, #0f0f0f, #080808);
+      border: 1px solid rgba(0, 204, 255, 0.3);
+      border-radius: 12px;
+      padding: 30px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      transform: translateY(20px) perspective(1000px);
+      opacity: 0;
+    }
+
+    .project-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+      transition: all 0.8s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px) rotateY(10deg) rotateX(5deg) scale(1.07);
+      box-shadow: 0 10px 40px rgba(0, 204, 255, 0.6);
+    }
+
+    .project-card h3 {
+      color: #00ccff;
+      font-size: 1.3em;
+    }
+
+    .project-card p {
+      color: #ccc;
+      font-size: 0.95em;
+      margin-top: 10px;
+    }
+
+    /* === CONTACT === */
+    #contact {
+      padding: 100px 20px;
+      background: #050505;
+      text-align: center;
+    }
+
+    #contact h2 {
+      color: #00ccff;
+      margin-bottom: 15px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.9em;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: #0f0f0f;
+      border: 1px solid rgba(0, 204, 255, 0.4);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+    }
+
+    .contact-form button {
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #00ccff, #0077ff);
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 20px #00ccff;
+    }
+
+    footer {
+      background: #000;
+      padding: 25px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+      border-top: 1px solid rgba(0, 136, 255, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+
+      #hero h2 {
+        font-size: 1.8em;
+      }
+
+      nav a,
+      #logout-btn {
+        margin-left: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <button id="login-btn">Login</button>
+      <p id="error"></p>
+    </div>
+  </div>
+
+  <!-- ORIGINAL PORTFOLIO STARTS -->
+  <header>
+    <h1>Michael Angelo Migoc</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="logout-btn">Logout</button>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+
+    <img src="Migoc.jpg" alt="Michael Angelo Migoc Portrait">
+    <h2>I'm Michael Angelo Migoc</h2>
+    <h3 id="typed"></h3>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Let's Collaborate</button>
+  </section>
+
+  <section id="projects">
+    <h2>Outside the Box Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Creative Portfolio</h3>
+        <p>A futuristic personal website that showcases innovation and design precision.</p>
+      </div>
+      <div class="project-card">
+        <h3>Smart Login System</h3>
+        <p>PHP + MySQL system with security and clean UI for professional platforms.</p>
+      </div>
+      <div class="project-card">
+        <h3>Inventory & Credit App</h3>
+        <p>A VB.NET solution to help small stores track products, sales, and credits.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Reach me through the details below.</p>
+
+    <div class="contact-container">
+
+      <div class="contact-item">
+        <i class="icon">📍</i>
+        <span>Puting Bato Cabadbaran City ADN, Philippines</span>
+      </div>
+
+      <div class="contact-item">
+        <i class="icon">📞</i>
+        <span>09811040655</span>
+      </div>
+
+      <!-- UPDATED EMAIL ICON -->
+      <div class="contact-item">
+        <i class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" style="width:22px;">
+        </i>
+        <span>migoc@michael.com</span>
+      </div>
+
+      <div class="contact-item">
+        <i class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" style="width:22px;">
+        </i>
+        <a href="#" class="contact-link">Facebook Profile</a>
+      </div>
+
+      <div class="contact-item">
+        <i class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" style="width:22px;">
+        </i>
+        <a href="#" class="contact-link">Instagram Profile</a>
+      </div>
+
+    </div>
+  </section>
+
+  <style>
+    /* Contact Section Neon Style */
+    .contact-container {
+      max-width: 550px;
+      margin: 30px auto;
+      background: rgba(10, 10, 10, 0.7);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(0, 204, 255, 0.4);
+      box-shadow: 0 0 25px #00ccff30;
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+      padding: 10px;
+      background: rgba(0, 204, 255, 0.05);
+      border-radius: 10px;
+      transition: 0.3s;
+      border: 1px solid rgba(0, 204, 255, 0.2);
+    }
+
+    .contact-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 0 12px #00ccff;
+      background: rgba(0, 204, 255, 0.12);
+    }
+
+    .contact-item .icon {
+      font-size: 1.4em;
+      color: #00ccff;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-link {
+      color: #00ccff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-link:hover {
+      text-shadow: 0 0 8px #00ccff;
+    }
+  </style>
+
+
+  <footer>© <span id="year"></span> Michael Angelo Migoc | Thinking Outside The Box</footer>
+
+  <script>
+    // Year update
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Header scroll effect
+    window.addEventListener("scroll", () => {
+      document.querySelector("header").classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Project card reveal
+    const cards = document.querySelectorAll(".project-card");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+
+    // Typed roles
+    const roles = ["Innovative Thinker", "Creative Developer", "Outside-the-Box Coder"];
+    let index = 0, charIndex = 0;
+    const typed = document.getElementById("typed");
+
+    function type() {
+      if (charIndex < roles[index].length) {
+        typed.textContent += roles[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 100);
+      } else setTimeout(erase, 1800);
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typed.textContent = roles[index].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, 60);
+      } else {
+        index = (index + 1) % roles.length;
+        setTimeout(type, 400);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", type);
+
+    // Hero image 3D tilt
+    const heroImg = document.querySelector("#hero img");
+    heroImg.addEventListener("mousemove", (e) => {
+      const rect = heroImg.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const rotateX = (-y / rect.height) * 15;
+      const rotateY = (x / rect.width) * 15;
+      heroImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    heroImg.addEventListener("mouseleave", () => {
+      heroImg.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    // Floating shapes parallax
+    const shapes = document.querySelectorAll('.floating-shape');
+    document.addEventListener('mousemove', e => {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      shapes.forEach((shape, i) => {
+        const speed = (i + 1) * 0.02;
+        const moveX = (e.pageX - centerX) * speed;
+        const moveY = (e.pageY - centerY) * speed;
+        shape.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    });
+
+    // ================= LOGIN + LOGOUT ==================
+    const loginScreen = document.getElementById("login-screen");
+    const logoutBtn = document.getElementById("logout-btn");
+    const loginBtn = document.getElementById("login-btn");
+    const emailInput = document.getElementById("email");
+    const passInput = document.getElementById("password");
+    const errorMsg = document.getElementById("error");
+
+    function login() {
+      const email = emailInput.value.trim();
+      const pass = passInput.value.trim();
+      if (email === "michael" && pass === "123") {
+        loginScreen.style.display = "none";
+        logoutBtn.style.display = "block";
+        errorMsg.textContent = "";
+        emailInput.value = "";
+        passInput.value = "";
+      } else {
+        errorMsg.textContent = "Incorrect email or password.";
+      }
+    }
+
+    loginBtn.addEventListener("click", login);
+
+    [emailInput, passInput].forEach(input => {
+      input.addEventListener("keyup", function (event) {
+        if (event.key === "Enter") login();
+        errorMsg.textContent = "";
+      });
+    });
+
+    // Logout button with confirmation
+    logoutBtn.addEventListener("click", function () {
+      const confirmLogout = confirm("Are you sure you want to log out?");
+      if (confirmLogout) {
+        loginScreen.style.display = "flex";
+        logoutBtn.style.display = "none";
+      }
+    });
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+/* 3D hover on project cards */
+.project-card {
+  background: linear-gradient(145deg, #0f0f0f, #080808);
+  border: 1px solid rgba(0, 204, 255, 0.3);
+  border-radius: 12px;
+  padding: 30px;
+  transition: all 0.4s ease;
+  transform: translateY(20px) perspective(1000px);
+  opacity: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) rotateY(8deg) rotateX(3deg) scale(1.05);
+  box-shadow: 0 0 30px #00ccff;
+}
+
+/* Hero image 3D effect */
+#hero img {
+  width: 200px;
+  height: auto;
+  border-radius: 20px;
+  border: 2px solid #00ccff;
+  box-shadow: 0 0 30px #00ccff80;
+  margin-bottom: 25px;
+  transition: transform 0.2s;
+  animation: fadeIn 1.5s ease;
+}
+
+/* Floating shapes pulsing */
+.floating-shape {
+  border-radius: 15px;
+  opacity: 0.4;
+  animation: float-shape 20s infinite ease-in-out alternate, pulse 6s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* Hero button glow */
+#hero button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00ccff, #0077ff);
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px #00ccff55;
+}
+
+#hero button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #00ccffaa;
+}
+
+/* === 3D & Animations Enhancements === */
+
+/* 3D hover on project cards */
+.project-card {
+  background: linear-gradient(145deg, #0f0f0f, #080808);
+  border: 1px solid rgba(0, 204, 255, 0.3);
+  border-radius: 12px;
+  padding: 30px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform: translateY(20px) perspective(1000px);
+  opacity: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) rotateY(8deg) rotateX(3deg) scale(1.05);
+  box-shadow: 0 0 30px #00ccff;
+}
+
+/* Hero image 3D tilt effect */
+#hero img {
+  transition: transform 0.2s;
+}
+
+/* Floating shapes parallax + pulse */
+.floating-shape {
+  border-radius: 15px;
+  opacity: 0.4;
+  animation: float-shape 20s infinite ease-in-out alternate, pulse 6s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+/* Hero button glow */
+#hero button {
+  box-shadow: 0 0 15px #00ccff55;
+}
+
+#hero button:hover {
+  box-shadow: 0 0 30px #00ccffaa;
+}
